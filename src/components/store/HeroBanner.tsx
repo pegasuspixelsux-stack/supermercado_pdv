@@ -28,7 +28,7 @@ export default function HeroBanner() {
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 95% 130% at 0% 100%, rgba(3,30,14,1) 0%, rgba(3,30,14,0.92) 40%, rgba(3,30,14,0.6) 62%, rgba(3,30,14,0) 85%), linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0) 30%)',
+              'linear-gradient(to top, rgba(3,30,14,0.85) 0%, rgba(3,30,14,0.45) 40%, rgba(3,30,14,0) 75%), radial-gradient(ellipse 95% 130% at 0% 100%, rgba(3,30,14,1) 0%, rgba(3,30,14,0.92) 40%, rgba(3,30,14,0.6) 62%, rgba(3,30,14,0) 85%), linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0) 30%)',
           }}
         />
 
@@ -41,7 +41,7 @@ export default function HeroBanner() {
         {/* Copy, bottom-left */}
         <div className="absolute left-5 right-5 md:left-8 md:right-auto bottom-5 md:bottom-6 max-w-xl">
           <p className="text-xs uppercase tracking-[0.2em] font-bold text-green-200">Supermercado online</p>
-          <h1 className="mt-2 text-2xl md:text-3xl lg:text-4xl font-semibold tracking-tight leading-[1.1]">Tu compra fresca, en la puerta de tu casa</h1>
+          <h1 className="mt-2 text-2xl md:text-3xl lg:text-4xl font-semibold tracking-tight leading-[1.1]">Tu compra fresca,<br className="md:hidden" /> en la puerta de tu casa</h1>
           <p className="mt-2 text-sm lg:text-base text-white/85 leading-snug max-w-md">
             Frutas, carnes, lácteos y todo para tu despensa, a buen precio y con atención directa por WhatsApp.
           </p>
