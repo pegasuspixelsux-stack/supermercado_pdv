@@ -73,7 +73,7 @@ export default function Storefront({ products }: { products: Product[] }) {
   };
 
   return (
-    <div className="min-h-screen bg-green-100">
+    <div className="min-h-screen bg-green-700">
       <StoreHeader
         categories={categories}
         category={category}
@@ -94,11 +94,11 @@ export default function Storefront({ products }: { products: Product[] }) {
 
       <main id="productos" className="max-w-7xl mx-auto px-4 sm:px-6 py-6 scroll-mt-44">
         <div className="mb-4 flex items-center justify-between">
-          <p className="text-sm text-[#515154] tabular-nums">{filtered.length} productos</p>
+          <p className="text-sm text-white/90 tabular-nums">{filtered.length} productos</p>
           <LayoutSelector value={layout} onChange={changeLayout} />
         </div>
         {visible.length === 0 ? (
-          <p className="py-20 text-center text-[#515154]">No encontramos productos para tu búsqueda.</p>
+          <p className="py-20 text-center text-white/90">No encontramos productos para tu búsqueda.</p>
         ) : (
           <div className={LAYOUT_CLASS[layout]}>
             {visible.flatMap((p, n) => {
@@ -112,7 +112,7 @@ export default function Storefront({ products }: { products: Product[] }) {
         {pages > 1 && (
           <div className="mt-8 flex items-center justify-center gap-4 text-sm">
             <button disabled={current === 1} onClick={() => goPage(current - 1)} className="h-10 px-4 rounded-full bg-white shadow-sm inline-flex items-center gap-1 disabled:opacity-40"><ChevronLeft className="w-4 h-4" />Anterior</button>
-            <span className="tabular-nums">Página {current} de {pages}</span>
+            <span className="tabular-nums text-white">Página {current} de {pages}</span>
             <button disabled={current === pages} onClick={() => goPage(current + 1)} className="h-10 px-4 rounded-full bg-white shadow-sm inline-flex items-center gap-1 disabled:opacity-40">Siguiente<ChevronRight className="w-4 h-4" /></button>
           </div>
         )}
