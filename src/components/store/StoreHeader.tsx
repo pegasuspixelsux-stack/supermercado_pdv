@@ -2,12 +2,11 @@
 
 import { useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, Search, ShoppingBasket, ShoppingCart, User, X } from 'lucide-react';
+import { Menu, ShoppingBasket, ShoppingCart, User, X } from 'lucide-react';
 import { useCart } from '@/src/context/CartContext';
+import SearchField, { type SearchFieldProps } from './SearchField';
 
-type Props = {
-  query: string;
-  onQuery: (q: string) => void;
+type Props = Omit<SearchFieldProps, 'size'> & {
   categories: string[];
   category: string;
   onCategory: (c: string) => void;
@@ -15,7 +14,7 @@ type Props = {
   onMenuOpenChange: (open: boolean) => void;
 };
 
-export default function StoreHeader({ query, onQuery, categories, category, onCategory, menuOpen, onMenuOpenChange }: Props) {
+export default function StoreHeader({ query, onQuery, sort, onSort, price, onPrice, categories, category, onCategory, menuOpen, onMenuOpenChange }: Props) {
   const setMenuOpen = onMenuOpenChange;
   const { count, openCart } = useCart();
 
@@ -46,27 +45,7 @@ export default function StoreHeader({ query, onQuery, categories, category, onCa
           Supermercado
         </Link>
         <div className="hidden md:flex items-center gap-2 w-full max-w-2xl mx-auto">
-          <form
-            role="search"
-            onSubmit={(e) => e.preventDefault()}
-            className="flex-1 min-w-0 flex items-center h-10 rounded-full bg-white text-[#1D1D1F] overflow-hidden focus-within:ring-4 focus-within:ring-white/40"
-          >
-            <Search className="w-5 h-5 ml-4 text-black/50 shrink-0" aria-hidden="true" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => onQuery(e.target.value)}
-              onKeyDown={(e) => e.key === 'Escape' && (onQuery(''), e.currentTarget.blur())}
-              placeholder="Buscar productos (presioná / para escribir)"
-              aria-label="Buscar productos"
-              className="flex-1 min-w-0 h-full px-3 text-sm outline-none bg-transparent [&::-webkit-search-cancel-button]:appearance-none"
-            />
-            {query && (
-              <button type="button" onClick={() => onQuery('')} aria-label="Borrar búsqueda" className="px-3 text-black/50 hover:text-black">
-                <X className="w-4 h-4" />
-              </button>
-            )}
-          </form>
+          <SearchField query={query} onQuery={onQuery} sort={sort} onSort={onSort} price={price} onPrice={onPrice} />
           <button onClick={() => setMenuOpen(true)} aria-label="Abrir menú" className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/15">
             <Menu className="w-6 h-6" />
           </button>
