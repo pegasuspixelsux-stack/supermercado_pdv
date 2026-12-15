@@ -20,6 +20,7 @@ const PAGE_SIZE = BLOCK * 2;
 const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
 export default function Storefront({ products }: { products: Product[] }) {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
   const [page, setPage] = useState(1);
@@ -65,9 +66,13 @@ export default function Storefront({ products }: { products: Product[] }) {
   return (
     <div className="min-h-screen bg-green-700">
       <StoreHeader
+        query={query}
+        onQuery={(q) => { setQuery(q); setPage(1); }}
         categories={categories}
         category={category}
         onCategory={(c) => { setCategory(c); setPage(1); }}
+        menuOpen={menuOpen}
+        onMenuOpenChange={setMenuOpen}
       />
       <SearchBlock
         query={query}
@@ -78,11 +83,11 @@ export default function Storefront({ products }: { products: Product[] }) {
         onPrice={(v) => { setPrice(v); setPage(1); }}
       />
       <HeroSlideshow onOffer={(c) => { setCategory(c); setPage(1); }} />
-      <div className="sticky top-[7.5rem] z-20">
+      <div className="sticky top-[7.5rem] md:top-14 z-20">
         <CategoryPills categories={categories} active={category} onSelect={(c) => { setCategory(c); setPage(1); }} />
       </div>
 
-      <main id="productos" className="max-w-7xl mx-auto px-4 sm:px-6 py-6 scroll-mt-44">
+      <main id="productos" className="max-w-7xl mx-auto px-4 sm:px-6 py-6 scroll-mt-44 md:scroll-mt-32">
         <div className="mb-4 flex items-center justify-between">
           <p className="text-sm text-white/90 tabular-nums">{filtered.length} productos</p>
           <LayoutSelector value={layout} onChange={changeLayout} />

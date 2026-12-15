@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { Search, X } from 'lucide-react';
 
 export type Sort = 'relevance' | 'price-asc' | 'price-desc' | 'name';
@@ -17,16 +17,17 @@ type Props = {
 
 const selectCls = 'w-full h-10 rounded-full bg-white/15 text-white text-sm px-3 outline-none border border-white/30 [&>option]:text-black';
 
-/** Search block under the top nav: search field and filters. Press "/" to focus, Esc to clear. */
+/** Under the top nav: filters (sort + price) and, on phones, the search field (on desktop the search lives in the nav). Press "/" to focus search, Esc to clear. */
 export default function SearchBlock({ query, onQuery, sort, onSort, price, onPrice }: Props) {
-  const input = useRef<HTMLInputElement>(null);
-
+  
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement).tagName);
       if (e.key === '/' && !typing) {
         e.preventDefault();
-        input.current?.focus();
+        // Focus whichever search field is visible (nav on desktop, the row below the nav on phones).
+        const fields = [...document.querySelectorAll<HTMLInputElement>('input[type=search][aria-label="Buscar productos"]')];
+        fields.find((f) => f.offsetParent !== null)?.focus();
       }
     };
     window.addEventListener('keydown', onKey);
@@ -37,22 +38,20 @@ export default function SearchBlock({ query, onQuery, sort, onSort, price, onPri
 
   return (
     <>
-      {/* The search field sticks under the top nav while scrolling; the filters below scroll away. */}
-      <div className="sticky top-14 z-30 bg-green-700 text-white px-4 sm:px-6 pt-1 pb-3">
-        <div className="max-w-3xl mx-auto">
+      {/* Phones: the search field sticks under the top nav while scrolling. */}
+      <div className="md:hidden sticky top-14 z-30 bg-green-700 text-white px-4 sm:px-6 pt-1 pb-3">
         <form
           role="search"
           onSubmit={(e) => e.preventDefault()}
-          className="flex items-center h-12 rounded-full bg-white text-[#1D1D1F] overflow-hidden shadow-lg focus-within:ring-4 focus-within:ring-white/40"
+          className="max-w-3xl mx-auto flex items-center h-12 rounded-full bg-white text-[#1D1D1F] overflow-hidden shadow-lg focus-within:ring-4 focus-within:ring-white/40"
         >
           <Search className="w-5 h-5 ml-4 text-black/50 shrink-0" aria-hidden="true" />
           <input
-            ref={input}
             type="search"
             value={query}
             onChange={(e) => onQuery(e.target.value)}
-            onKeyDown={(e) => e.key === 'Escape' && (onQuery(''), input.current?.blur())}
-            placeholder="Buscar productos (presioná / para escribir)"
+            onKeyDown={(e) => e.key === 'Escape' && (onQuery(''), e.currentTarget.blur())}
+            placeholder="Buscar productos"
             aria-label="Buscar productos"
             className="flex-1 min-w-0 h-full px-3 text-base outline-none bg-transparent [&::-webkit-search-cancel-button]:appearance-none"
           />
@@ -62,7 +61,6 @@ export default function SearchBlock({ query, onQuery, sort, onSort, price, onPri
             </button>
           )}
         </form>
-        </div>
       </div>
 
       <section aria-label="Filtros" className="bg-green-700 text-white px-4 sm:px-6 pb-5">
