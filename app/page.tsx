@@ -18,8 +18,9 @@ export default async function Page() {
   const products = await loadProducts();
   return (
     <CartProvider>
-      {/* Page canvas (overscroll above the nav / below the footer) is green, rendered server-side so it never flashes white. */}
-      <style>{'html{background-color:#15803d}'}</style>
+      {/* Page canvas + body are green (overscroll above the nav / below the footer, pull-to-refresh).
+          `precedence` hoists this into <head> so it applies before the first paint. */}
+      <style href="store-canvas" precedence="default">{'html,body{background-color:#15803d}'}</style>
       <Storefront products={products} />
     </CartProvider>
   );
