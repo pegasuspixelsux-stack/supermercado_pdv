@@ -45,6 +45,12 @@ service cloud.firestore {
     // where('status', '==', 'active'), otherwise Firestore rejects the whole query.
     // Only agents write; each agent edits their own listings, admins edit any.
 
+    // Supermarket catalog: public read; writes only through the Firebase console / Admin SDK.
+    match /products/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
     match /properties/{id} {
       allow read: if resource.data.status == 'active' || isAgent();
 

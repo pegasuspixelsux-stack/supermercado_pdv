@@ -1,11 +1,21 @@
-import HomePage from '@/src/components/HomePage';
-import { loadHomeData } from '@/src/lib/homeData';
+import type { Metadata } from 'next';
+import Storefront from '@/src/components/store/Storefront';
+import { CartProvider } from '@/src/context/CartContext';
+import { loadProducts } from '@/src/lib/storeData';
 
-// Rebuilt at most once a minute, so new or featured listings appear quickly
-// without a database request for every visitor.
+export const metadata: Metadata = {
+  title: 'Supermercado | Compra online',
+  description: 'Hacé tu pedido online y recibilo por WhatsApp.',
+};
+
+// Rebuilt at most once a minute.
 export const revalidate = 60;
 
 export default async function Page() {
-  const { properties, slides } = await loadHomeData();
-  return <HomePage initialProperties={properties} initialSlides={slides} />;
+  const products = await loadProducts();
+  return (
+    <CartProvider>
+      <Storefront products={products} />
+    </CartProvider>
+  );
 }

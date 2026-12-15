@@ -74,14 +74,43 @@ function toHomeProperty(p: Property): HomeProperty {
  * HTML that reaches the browser (no client-side database request needed).
  * Hero: MAX_FEATURED slides — the featured properties (newest first), then the newest others to fill the gaps.
  */
-export async function loadHomeData(): Promise<{ properties: HomeProperty[]; slides: HeroSlide[] }> {
+type HomeData = { properties: HomeProperty[]; slides: HeroSlide[] };
+
+async function fetchHomeData(): Promise<HomeData> {
+  const active = await getActiveProperties();
+  const featured = active.filter((p) => p.featured);
+  // Always 5 slides: the featured listings first, topped up with the newest others if fewer are featured.
+  const others = active.filter((p) => !p.featured);
+  const hero = [...featured.slice(0, MAX_FEATURED), ...others].slice(0, MAX_FEATURED);
+  return { properties: active.map(toHomeProperty), slides: hero.map(toSlide) };
+}
+
+// Short in-memory cache (shared across requests in this server process). `next dev` re-renders
+// on every request and the Firestore round trip takes seconds, so without this each page load is slow.
+const CACHE_MS = 60_000;
+let cache: { at: number; data: HomeData } | null = null;
+let inflight: Promise<HomeData> | null = null;
+
+function refresh(): Promise<HomeData> {
+  inflight ??= fetchHomeData()
+    .then((data) => {
+      cache = { at: Date.now(), data };
+      return data;
+    })
+    .finally(() => {
+      inflight = null;
+    });
+  return inflight;
+}
+
+/** Stale-while-revalidate: once loaded, pages get the cached data instantly and it refreshes in the background. */
+export async function loadHomeData(): Promise<HomeData> {
+  if (cache) {
+    if (Date.now() - cache.at >= CACHE_MS) refresh().catch(() => {});
+    return cache.data;
+  }
   try {
-    const active = await getActiveProperties();
-    const featured = active.filter((p) => p.featured);
-    // Always 5 slides: the featured listings first, topped up with the newest others if fewer are featured.
-    const others = active.filter((p) => !p.featured);
-    const hero = [...featured.slice(0, MAX_FEATURED), ...others].slice(0, MAX_FEATURED);
-    return { properties: active.map(toHomeProperty), slides: hero.map(toSlide) };
+    return await refresh();
   } catch {
     return { properties: [], slides: [] }; // the page falls back to its built-in samples
   }
