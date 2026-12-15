@@ -36,8 +36,10 @@ export default function SearchBlock({ query, onQuery, sort, onSort, price, onPri
   const dirty = query || sort !== 'relevance' || price !== 'all';
 
   return (
-    <section aria-label="Buscar productos" className="bg-green-700 text-white px-4 sm:px-6 pt-1 pb-5">
-      <div className="max-w-3xl mx-auto">
+    <>
+      {/* The search field sticks under the top nav while scrolling; the filters below scroll away. */}
+      <div className="sticky top-14 z-30 bg-green-700 text-white px-4 sm:px-6 pt-1 pb-3">
+        <div className="max-w-3xl mx-auto">
         <form
           role="search"
           onSubmit={(e) => e.preventDefault()}
@@ -60,8 +62,11 @@ export default function SearchBlock({ query, onQuery, sort, onSort, price, onPri
             </button>
           )}
         </form>
+        </div>
+      </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-2">
+      <section aria-label="Filtros" className="bg-green-700 text-white px-4 sm:px-6 pb-5">
+        <div className="max-w-3xl mx-auto grid grid-cols-2 gap-2">
           <select value={sort} onChange={(e) => onSort(e.target.value as Sort)} aria-label="Ordenar" className={selectCls}>
             <option value="relevance">Ordenar: relevancia</option>
             <option value="price-asc">Precio: menor a mayor</option>
@@ -80,8 +85,7 @@ export default function SearchBlock({ query, onQuery, sort, onSort, price, onPri
             </button>
           )}
         </div>
-
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

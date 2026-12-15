@@ -27,6 +27,16 @@ export default function Storefront({ products }: { products: Product[] }) {
   const [sort, setSort] = useState<Sort>('relevance');
   const [price, setPrice] = useState<PriceRange>('all');
 
+  // Paint the page canvas green (same as the nav and footer) so overscroll above the nav and below the footer isn't white.
+  useEffect(() => {
+    const html = document.documentElement;
+    const prev = html.style.backgroundColor;
+    html.style.backgroundColor = '#15803d'; // green-700
+    return () => {
+      html.style.backgroundColor = prev;
+    };
+  }, []);
+
   // Restore the saved layout after hydration (reading localStorage during render would mismatch the server HTML).
   useEffect(() => {
     const saved = localStorage.getItem('store-layout') as Layout | null;
@@ -63,7 +73,7 @@ export default function Storefront({ products }: { products: Product[] }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F5F7]">
+    <div className="min-h-screen bg-green-100">
       <StoreHeader
         categories={categories}
         category={category}
@@ -78,11 +88,11 @@ export default function Storefront({ products }: { products: Product[] }) {
         onPrice={(v) => { setPrice(v); setPage(1); }}
       />
       <HeroSlideshow onOffer={(c) => { setCategory(c); setPage(1); }} />
-      <div className="sticky top-14 z-30">
+      <div className="sticky top-[7.5rem] z-20">
         <CategoryPills categories={categories} active={category} onSelect={(c) => { setCategory(c); setPage(1); }} />
       </div>
 
-      <main id="productos" className="max-w-7xl mx-auto px-4 sm:px-6 py-6 scroll-mt-32">
+      <main id="productos" className="max-w-7xl mx-auto px-4 sm:px-6 py-6 scroll-mt-44">
         <div className="mb-4 flex items-center justify-between">
           <p className="text-sm text-[#515154] tabular-nums">{filtered.length} productos</p>
           <LayoutSelector value={layout} onChange={changeLayout} />
