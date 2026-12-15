@@ -4,10 +4,11 @@ import { Grid2x2, List, Square } from 'lucide-react';
 
 export type Layout = 'cols1' | 'cols2' | 'list';
 
+// Desktop (md+) is always a 4-column grid whatever the saved choice; the selector only applies on phones.
 export const LAYOUT_CLASS: Record<Layout, string> = {
-  cols2: 'grid grid-cols-2 gap-3 sm:gap-4',
-  cols1: 'grid grid-cols-1 gap-4 max-w-xl mx-auto',
-  list: 'flex flex-col gap-3 max-w-3xl mx-auto',
+  cols2: 'grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4',
+  cols1: 'grid grid-cols-1 gap-4 max-w-xl mx-auto md:max-w-none md:grid-cols-4',
+  list: 'flex flex-col gap-3 max-w-3xl mx-auto md:grid md:grid-cols-4 md:gap-4 md:max-w-none',
 };
 
 const OPTIONS: { value: Layout; label: string; Icon: typeof List }[] = [
@@ -18,7 +19,7 @@ const OPTIONS: { value: Layout; label: string; Icon: typeof List }[] = [
 
 export default function LayoutSelector({ value, onChange }: { value: Layout; onChange: (l: Layout) => void }) {
   return (
-    <div role="radiogroup" aria-label="Diseño de la grilla" className="inline-flex rounded-full bg-white shadow-sm p-1">
+    <div role="radiogroup" aria-label="Diseño de la grilla" className="md:hidden inline-flex rounded-full bg-white shadow-sm p-1">
       {OPTIONS.map(({ value: v, label, Icon }) => (
         <button
           key={v}

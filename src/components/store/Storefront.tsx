@@ -1,11 +1,11 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Product } from '@/src/types/store';
 import CartDrawer from './CartDrawer';
 import CategoryPills from './CategoryPills';
-import HeroSlideshow from './HeroSlideshow';
+import HeroBanner from './HeroBanner';
 import StoreFooter from './StoreFooter';
 import SearchBlock, { type PriceRange, type Sort } from './SearchBlock';
 import InfoSections from './InfoSections';
@@ -14,9 +14,14 @@ import LayoutSelector, { LAYOUT_CLASS, type Layout } from './LayoutSelector';
 import ProductCard from './ProductCard';
 import StoreHeader from './StoreHeader';
 
-// A page is 6 products, the offers banner, then 6 more products, then the pagination.
-const BLOCK = 6;
-const PAGE_SIZE = BLOCK * 2;
+// A page is one block of products, the offers banner, then a second block, then the pagination.
+// Phones: 6 + 6. Desktop (4-column grid): 8 + 8, so every grid row is full.
+const DESKTOP = '(min-width: 768px)';
+const subscribeDesktop = (cb: () => void) => {
+  const mq = window.matchMedia(DESKTOP);
+  mq.addEventListener('change', cb);
+  return () => mq.removeEventListener('change', cb);
+};
 const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
 export default function Storefront({ products }: { products: Product[] }) {
@@ -54,6 +59,9 @@ export default function Storefront({ products }: { products: Product[] }) {
     return list;
   }, [products, query, category, sort, price]);
 
+  const isDesktop = useSyncExternalStore(subscribeDesktop, () => window.matchMedia(DESKTOP).matches, () => false);
+  const BLOCK = isDesktop ? 8 : 6;
+  const PAGE_SIZE = BLOCK * 2;
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const current = Math.min(page, pages);
   const visible = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
@@ -64,7 +72,7 @@ export default function Storefront({ products }: { products: Product[] }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F5F7] md:bg-green-700">
+    <div className="min-h-screen bg-[#F5F5F7] md:bg-[linear-gradient(to_bottom,#15803d_0px,#F5F5F7_560px)] md:bg-no-repeat">
       <StoreHeader
         query={query}
         onQuery={(q) => { setQuery(q); setPage(1); }}
@@ -86,18 +94,18 @@ export default function Storefront({ products }: { products: Product[] }) {
         price={price}
         onPrice={(v) => { setPrice(v); setPage(1); }}
       />
-      <HeroSlideshow onOffer={(c) => { setCategory(c); setPage(1); }} />
-      <div className="sticky top-[7.5rem] md:top-14 z-20">
+      <HeroBanner />
+      <div className="sticky top-[7.5rem] md:top-20 z-20">
         <CategoryPills categories={categories} active={category} onSelect={(c) => { setCategory(c); setPage(1); }} />
       </div>
 
-      <main id="productos" className="max-w-7xl mx-auto px-4 sm:px-6 py-6 scroll-mt-44 md:scroll-mt-32">
+      <main id="productos" className="max-w-7xl mx-auto px-4 sm:px-6 py-6 scroll-mt-44 md:scroll-mt-40">
         <div className="mb-4 flex items-center justify-between">
-          <p className="text-sm text-[#515154] md:text-white/90 tabular-nums">{filtered.length} productos</p>
+          <p className="text-sm text-[#515154] tabular-nums">{filtered.length} productos</p>
           <LayoutSelector value={layout} onChange={changeLayout} />
         </div>
         {visible.length === 0 ? (
-          <p className="py-20 text-center text-[#515154] md:text-white/90">No encontramos productos para tu búsqueda.</p>
+          <p className="py-20 text-center text-[#515154]">No encontramos productos para tu búsqueda.</p>
         ) : (
           <div className={LAYOUT_CLASS[layout]}>
             {visible.flatMap((p, n) => {
@@ -111,7 +119,7 @@ export default function Storefront({ products }: { products: Product[] }) {
         {pages > 1 && (
           <div className="mt-8 flex items-center justify-center gap-4 text-sm">
             <button disabled={current === 1} onClick={() => goPage(current - 1)} className="h-10 px-4 rounded-full bg-white shadow-sm inline-flex items-center gap-1 disabled:opacity-40"><ChevronLeft className="w-4 h-4" />Anterior</button>
-            <span className="tabular-nums text-[#1D1D1F] md:text-white">Página {current} de {pages}</span>
+            <span className="tabular-nums text-[#1D1D1F]">Página {current} de {pages}</span>
             <button disabled={current === pages} onClick={() => goPage(current + 1)} className="h-10 px-4 rounded-full bg-white shadow-sm inline-flex items-center gap-1 disabled:opacity-40">Siguiente<ChevronRight className="w-4 h-4" /></button>
           </div>
         )}

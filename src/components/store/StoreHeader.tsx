@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Menu, ShoppingBasket, ShoppingCart, User, X } from 'lucide-react';
 import { useCart } from '@/src/context/CartContext';
@@ -18,6 +18,16 @@ export default function StoreHeader({ query, onQuery, sort, onSort, price, onPri
   const setMenuOpen = onMenuOpenChange;
   const { count, openCart } = useCart();
 
+  // Desktop: the nav is transparent over the page's green gradient at the top, and turns solid green once you scroll
+  // (so white icons stay readable over the products). Phones always use the solid green bar.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onMenuOpenChange(false);
@@ -26,8 +36,8 @@ export default function StoreHeader({ query, onQuery, sort, onSort, price, onPri
   }, [menuOpen, onMenuOpenChange]);
 
   return (
-    <header className="sticky top-0 z-40 bg-green-700 text-white shadow-sm">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 grid grid-cols-[1fr_auto_1fr] md:grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 md:gap-6">
+    <header className={`sticky top-0 z-40 text-white transition-colors duration-200 ${scrolled ? 'bg-green-700 shadow-sm' : 'bg-green-700 md:bg-transparent'}`}>
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 md:h-20 grid grid-cols-[1fr_auto_1fr] md:grid-cols-[1fr_auto_auto] items-center gap-2 md:gap-4">
         {/* Left: burger on phones, logo on desktop */}
         <div className="flex items-center">
           <button onClick={() => setMenuOpen(true)} aria-label="Abrir menú" className="md:hidden p-2 -ml-2 rounded-full hover:bg-white/15">
@@ -39,20 +49,17 @@ export default function StoreHeader({ query, onQuery, sort, onSort, price, onPri
           </Link>
         </div>
 
-        {/* Center: logo on phones; on desktop the search field with the burger right next to it */}
+        {/* Center: logo on phones; on desktop the search field, grouped at the right with the cart and burger */}
         <Link href="/" className="md:hidden inline-flex items-center gap-2 font-semibold text-lg tracking-tight">
           <ShoppingBasket className="w-6 h-6 text-white" aria-hidden="true" />
           Supermercado
         </Link>
-        <div className="hidden md:flex items-center gap-2 w-full max-w-2xl mx-auto">
+        <div className="hidden md:block md:w-80 lg:w-[28rem]">
           <SearchField query={query} onQuery={onQuery} sort={sort} onSort={onSort} price={price} onPrice={onPrice} />
-          <button onClick={() => setMenuOpen(true)} aria-label="Abrir menú" className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/15">
-            <Menu className="w-6 h-6" />
-          </button>
         </div>
 
-        {/* Right: cart */}
-        <div className="flex items-center justify-end">
+        {/* Right: cart, then the burger (desktop) all the way to the right */}
+        <div className="flex items-center justify-end gap-1">
           <button onClick={openCart} aria-label={`Carrito, ${count} productos`} className="relative p-2 rounded-full hover:bg-white/15">
             <ShoppingCart className="w-6 h-6" />
             {count > 0 && (
@@ -60,6 +67,9 @@ export default function StoreHeader({ query, onQuery, sort, onSort, price, onPri
                 {count}
               </span>
             )}
+          </button>
+          <button onClick={() => setMenuOpen(true)} aria-label="Abrir menú" className="hidden md:flex w-10 h-10 rounded-full items-center justify-center hover:bg-white/15">
+            <Menu className="w-6 h-6" />
           </button>
         </div>
       </div>

@@ -2,7 +2,7 @@
 
 export default function CategoryPills({ categories, active, onSelect }: { categories: string[]; active: string; onSelect: (c: string) => void }) {
   return (
-    <nav aria-label="Categorías" className="bg-[#F5F5F7] md:bg-green-700">
+    <nav aria-label="Categorías" className="bg-[#F5F5F7]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {['', ...categories].map((c) => {
           const on = c === active;

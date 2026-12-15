@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { OFFERS } from './HeroSlideshow';
+import { OFFERS } from './offers';
 
 /** In-grid offers slideshow (between the two blocks of 6 products): 2:1 banner, image on the left, text on the right. Autoplay, pauses on touch/hover. */
 export default function OffersBanner({ onOffer }: { onOffer: (category: string) => void }) {
@@ -22,7 +22,8 @@ export default function OffersBanner({ onOffer }: { onOffer: (category: string) 
       onMouseLeave={() => setPaused(false)}
       onTouchStart={() => setPaused(true)}
       onTouchEnd={() => setPaused(false)}
-      className="col-span-full relative w-full overflow-hidden aspect-[2/1] rounded-xl text-white"
+      id="ofertas"
+      className="col-span-full relative scroll-mt-32  w-full overflow-hidden aspect-[2/1] md:aspect-[4/1] rounded-xl text-white"
     >
       <div className="flex h-full transition-transform duration-500 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
         {OFFERS.map((s, n) => (

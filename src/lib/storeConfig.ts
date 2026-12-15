@@ -17,6 +17,15 @@ export const STORE = {
     facebook: process.env.NEXT_PUBLIC_STORE_FACEBOOK ?? 'https://www.facebook.com/',
     youtube: process.env.NEXT_PUBLIC_STORE_YOUTUBE ?? 'https://www.youtube.com/',
   },
+  /** Desktop hero background photo (supermarket aisle). Override with NEXT_PUBLIC_STORE_HERO_IMAGE. */
+  heroImage:
+    process.env.NEXT_PUBLIC_STORE_HERO_IMAGE ??
+    'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=2000&q=75',
+  /** Social proof shown in the hero. PLACEHOLDER values: replace with your real numbers in .env.local. */
+  proof: {
+    rating: process.env.NEXT_PUBLIC_STORE_RATING ?? '4,8',
+    text: process.env.NEXT_PUBLIC_STORE_PROOF ?? 'Clientes felices en tu barrio',
+  },
   /** Contact email shown on the legal pages (privacy requests, etc.). */
   email: process.env.NEXT_PUBLIC_STORE_EMAIL ?? '',
 } as const;
