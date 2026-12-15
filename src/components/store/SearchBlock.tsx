@@ -1,12 +1,20 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import SearchField, { type SearchFieldProps } from './SearchField';
 
 export type { PriceRange, Sort } from './SearchField';
 
 /** Phones: the search field (with its Filtros button) sticks under the top nav. On desktop the same field lives in the nav. Press "/" to focus it. */
 export default function SearchBlock(props: Omit<SearchFieldProps, 'size'>) {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement).tagName);
@@ -22,7 +30,7 @@ export default function SearchBlock(props: Omit<SearchFieldProps, 'size'>) {
   }, []);
 
   return (
-    <div className="md:hidden sticky top-14 z-30 bg-green-700 text-white px-4 sm:px-6 pt-1 pb-3">
+    <div className={`md:hidden sticky top-14 z-30 px-4 sm:px-6 pt-1 pb-3 transition-colors duration-200 ${scrolled ? 'bg-[#ffff00] text-[#1D1D1F]' : 'bg-transparent text-[#1D1D1F]'}`}>
       <div className="max-w-3xl mx-auto">
         <SearchField {...props} size="row" />
       </div>

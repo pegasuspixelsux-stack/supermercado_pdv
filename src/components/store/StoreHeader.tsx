@@ -36,7 +36,7 @@ export default function StoreHeader({ query, onQuery, sort, onSort, price, onPri
   }, [menuOpen, onMenuOpenChange]);
 
   return (
-    <header className={`sticky top-0 z-40 text-white transition-colors duration-200 ${scrolled ? 'bg-green-700 shadow-sm' : 'bg-green-700 md:bg-transparent'}`}>
+    <header className={`sticky top-0 z-40 transition-colors duration-200 ${scrolled ? 'bg-[#ffff00] text-[#1D1D1F] shadow-sm md:bg-green-700 md:text-white' : 'bg-transparent text-[#1D1D1F] md:text-white'}`}>
       <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 md:h-20 grid grid-cols-[1fr_auto_1fr] md:grid-cols-[1fr_auto_auto] items-center gap-2 md:gap-4">
         {/* Left: burger on phones, logo on desktop */}
         <div className="flex items-center">
@@ -51,7 +51,7 @@ export default function StoreHeader({ query, onQuery, sort, onSort, price, onPri
 
         {/* Center: logo on phones; on desktop the search field, grouped at the right with the cart and burger */}
         <Link href="/" className="md:hidden inline-flex items-center gap-2 font-semibold text-lg tracking-tight">
-          <ShoppingBasket className="w-6 h-6 text-white" aria-hidden="true" />
+          <ShoppingBasket className="w-6 h-6" aria-hidden="true" />
           Supermercado
         </Link>
         <div className="hidden md:block md:w-80 lg:w-[28rem]">

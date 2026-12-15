@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 // Green browser chrome (mobile address bar / overscroll), same as the nav and footer.
-export const viewport: Viewport = { themeColor: '#15803d' };
+export const viewport: Viewport = { themeColor: '#ffff00' };
 
 // Rebuilt at most once a minute.
 export const revalidate = 60;
@@ -20,7 +20,7 @@ export default async function Page() {
     <CartProvider>
       {/* Page canvas + body are green (overscroll above the nav / below the footer, pull-to-refresh).
           `precedence` hoists this into <head> so it applies before the first paint. */}
-      <style href="store-canvas" precedence="default">{'html,body{background-color:#15803d}'}</style>
+      <style href="store-canvas" precedence="default">{'html,body{background-color:#ffff00}'}</style>
       <Storefront products={products} />
     </CartProvider>
   );

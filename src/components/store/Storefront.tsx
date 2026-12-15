@@ -72,7 +72,7 @@ export default function Storefront({ products }: { products: Product[] }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F5F7] md:bg-[linear-gradient(to_bottom,#15803d_0px,#F5F5F7_560px)] md:bg-no-repeat">
+    <div className="min-h-screen bg-[#F5F5F7] bg-[linear-gradient(to_bottom,#ffff00_0px,#F5F5F7_320px)] md:bg-[linear-gradient(to_bottom,#15803d_0px,#F5F5F7_560px)] bg-no-repeat">
       <StoreHeader
         query={query}
         onQuery={(q) => { setQuery(q); setPage(1); }}
