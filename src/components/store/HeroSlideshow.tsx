@@ -27,7 +27,7 @@ export default function HeroSlideshow({ onOffer }: { onOffer: (category: string)
       aria-label="Ofertas"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative w-full overflow-hidden aspect-square max-h-[90vh] text-white"
+      className="relative w-full overflow-hidden hidden md:block h-[50vh] min-h-[22rem] text-white"
     >
       <div className="flex h-full transition-transform duration-500 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
         {OFFERS.map((s, n) => (
