@@ -27,16 +27,6 @@ export default function Storefront({ products }: { products: Product[] }) {
   const [sort, setSort] = useState<Sort>('relevance');
   const [price, setPrice] = useState<PriceRange>('all');
 
-  // Paint the page canvas green (same as the nav and footer) so overscroll above the nav and below the footer isn't white.
-  useEffect(() => {
-    const html = document.documentElement;
-    const prev = html.style.backgroundColor;
-    html.style.backgroundColor = '#15803d'; // green-700
-    return () => {
-      html.style.backgroundColor = prev;
-    };
-  }, []);
-
   // Restore the saved layout after hydration (reading localStorage during render would mismatch the server HTML).
   useEffect(() => {
     const saved = localStorage.getItem('store-layout') as Layout | null;
